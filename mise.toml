@@ -7,7 +7,7 @@ denojs = "latest"
 
 # Package managers
 cargo = "latest"
-go-task = "latest"
+just = "latest"
 
 # Formatting & Linting
 shfmt = "latest"
@@ -29,8 +29,6 @@ gnu-grep = "latest"
 # Common environment variables
 
 # Tool-name aliases (maps a short name to a tool; not for commands)
-[alias]
-task = "go-task"
 
 [tasks.build]
 run = "cd ffi/zig && zig build -Doptimize=ReleaseSafe"
