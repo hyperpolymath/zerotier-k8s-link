@@ -50,7 +50,7 @@ Deno.test("smoke: validation hooks exist with shell shebangs", async () => {
 });
 
 Deno.test("smoke: Idris2 ABI files exist", async () => {
-  let abiFiles = ["src/abi/Layout.idr", "src/abi/Types.idr", "src/abi/Foreign.idr"];
+  let abiFiles = ["src/abi/Abi/Layout.idr", "src/abi/Abi/Types.idr", "src/abi/Abi/Foreign.idr"];
 
   for (const file of abiFiles) {
     let content = await Deno.readTextFile(file);
@@ -95,17 +95,17 @@ Deno.test("smoke: manifests do not contain hardcoded secrets", async () => {
 });
 
 Deno.test("smoke: Idris2 Layout.idr has module declaration", async () => {
-  let content = await Deno.readTextFile("src/abi/Layout.idr");
-  assertStringIncludes(content, "module ZEROTIER_K8S_LINK.ABI.Layout");
+  let content = await Deno.readTextFile("src/abi/Abi/Layout.idr");
+  assertStringIncludes(content, "module Abi.Layout");
 });
 
 Deno.test("smoke: Idris2 Types.idr has module declaration", async () => {
-  let content = await Deno.readTextFile("src/abi/Types.idr");
-  assertStringIncludes(content, "module ZEROTIER_K8S_LINK.ABI.Types");
+  let content = await Deno.readTextFile("src/abi/Abi/Types.idr");
+  assertStringIncludes(content, "module Abi.Types");
 });
 
 Deno.test("smoke: Idris2 Foreign.idr exists", async () => {
-  let content = await Deno.readTextFile("src/abi/Foreign.idr");
+  let content = await Deno.readTextFile("src/abi/Abi/Foreign.idr");
   assertEquals(typeof content, "string");
   assertEquals(content.length > 0, true);
 });
