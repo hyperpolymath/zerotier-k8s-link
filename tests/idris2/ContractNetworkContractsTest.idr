@@ -166,9 +166,9 @@ allSuites =
         ]
 
   , test "Contract: INVARIANT - All ABI files must have module declarations" $ do
-      a <- readFileToString "src/abi/Layout.idr"
-      b <- readFileToString "src/abi/Types.idr"
-      c <- readFileToString "src/abi/Foreign.idr"
+      a <- readFileToString "src/abi/Abi/Layout.idr"
+      b <- readFileToString "src/abi/Abi/Types.idr"
+      c <- readFileToString "src/abi/Abi/Foreign.idr"
       allPass
         [ assertTrue "Layout.idr has module"  (isInfixOf "module" a)
         , assertTrue "Types.idr has module"   (isInfixOf "module" b)

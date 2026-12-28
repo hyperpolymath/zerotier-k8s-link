@@ -59,9 +59,9 @@ allSuites =
         ]
 
   , test "Smoke: Idris2 ABI files exist and are non-empty" $ do
-      a <- readFileToString "src/abi/Layout.idr"
-      b <- readFileToString "src/abi/Types.idr"
-      c <- readFileToString "src/abi/Foreign.idr"
+      a <- readFileToString "src/abi/Abi/Layout.idr"
+      b <- readFileToString "src/abi/Abi/Types.idr"
+      c <- readFileToString "src/abi/Abi/Foreign.idr"
       allPass
         [ assertTrue "Layout.idr non-empty"  (length a > 0)
         , assertTrue "Types.idr non-empty"   (length b > 0)
@@ -100,17 +100,17 @@ allSuites =
         ]
 
   , test "Smoke: Idris2 Layout.idr has module declaration" $ do
-      content <- readFileToString "src/abi/Layout.idr"
-      assertTrue "module ZEROTIER_K8S_LINK.ABI.Layout"
-        (isInfixOf "module ZEROTIER_K8S_LINK.ABI.Layout" content)
+      content <- readFileToString "src/abi/Abi/Layout.idr"
+      assertTrue "module Abi.Layout"
+        (isInfixOf "module Abi.Layout" content)
 
   , test "Smoke: Idris2 Types.idr has module declaration" $ do
-      content <- readFileToString "src/abi/Types.idr"
-      assertTrue "module ZEROTIER_K8S_LINK.ABI.Types"
-        (isInfixOf "module ZEROTIER_K8S_LINK.ABI.Types" content)
+      content <- readFileToString "src/abi/Abi/Types.idr"
+      assertTrue "module Abi.Types"
+        (isInfixOf "module Abi.Types" content)
 
   , test "Smoke: Idris2 Foreign.idr is non-empty" $ do
-      content <- readFileToString "src/abi/Foreign.idr"
+      content <- readFileToString "src/abi/Abi/Foreign.idr"
       assertTrue "Foreign.idr non-empty" (length content > 0)
 
   , test "Smoke: root manifest file exists" $ do

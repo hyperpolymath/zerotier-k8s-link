@@ -221,9 +221,9 @@ test result: ok. 79 passed | 0 failed (1s)
 
 ==== ABI/FFI Files
 
-* `+src/abi/Layout.idr+` — Memory layout proofs
-* `+src/abi/Types.idr+` — Type definitions and C ABI compatibility
-* `+src/abi/Foreign.idr+` — Foreign function interface declarations
+* `+src/abi/Abi/Layout.idr+` — Memory layout proofs
+* `+src/abi/Abi/Types.idr+` — Type definitions and C ABI compatibility
+* `+src/abi/Abi/Foreign.idr+` — Foreign function interface declarations
 
 ==== Supporting Infrastructure
 

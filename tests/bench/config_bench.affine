@@ -54,9 +54,9 @@ Deno.bench("bench: read secret manifest only", async () => {
 });
 
 Deno.bench("bench: read all ABI files", async () => {
-  await Deno.readTextFile("src/abi/Layout.idr");
-  await Deno.readTextFile("src/abi/Types.idr");
-  await Deno.readTextFile("src/abi/Foreign.idr");
+  await Deno.readTextFile("src/abi/Abi/Layout.idr");
+  await Deno.readTextFile("src/abi/Abi/Types.idr");
+  await Deno.readTextFile("src/abi/Abi/Foreign.idr");
 });
 
 Deno.bench("bench: parse nickel config string content", async () => {
